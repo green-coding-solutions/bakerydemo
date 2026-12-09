@@ -11,6 +11,8 @@ custom_metrics:
     regex: ^(\d+) GMT_SCI_R=(\d+)$
     sci: True
 
+ignore-unsupported-compose: true
+
 services:
   db:
     # we need the DB fully booted. Therefore we wait here a little
@@ -29,6 +31,11 @@ services:
     build:
       context: .
       dockerfile: ./Dockerfile
+    # Replaces the volumes list of docker-compose.yml to drop the read-write bind mount of the source code
+    # (only needed for local development, the code is already in the image and GMT forbids rw bind mounts in safe mode).
+    # bakerydemo_media and postgres_data are ephemeral volumes created by GMT only for the run.
+    volumes:
+      - bakerydemo_media:/code/bakerydemo/media
     setup-commands:
       - command: /venv/bin/python manage.py migrate
       - command: /venv/bin/python manage.py load_initial_data
