@@ -25,6 +25,11 @@ services:
     build:
       context: .
       dockerfile: ./Dockerfile
+    # Replaces the volumes list of docker-compose.yml to drop the read-write bind mount of the source code
+    # (only needed for local development, the code is already in the image and GMT forbids rw bind mounts in safe mode).
+    # bakerydemo_media and postgres_data are ephemeral volumes created by GMT only for the run.
+    volumes:
+      - bakerydemo_media:/code/bakerydemo/media
 
   gcb-playwright:
     image: greencoding/gcb_playwright:v16
