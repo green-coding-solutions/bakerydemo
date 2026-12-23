@@ -1,0 +1,14 @@
+{% if sections %}
+    <nav class="footer__menu" aria-label="Footer">
+        {% for section in sections %}
+            <div>
+                <h2>{{ section.heading }}</h2>
+                <ul>
+                    {% for link in section.links %}
+                        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </nav>
+{% endif %}
